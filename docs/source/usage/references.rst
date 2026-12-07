@@ -16,11 +16,23 @@ Associated packages:
 indipydriver
 ^^^^^^^^^^^^
 
+Package with classes used to create INDI drivers.
+
 https://github.com/bernie-skipole/indipydriver
 
 https://pypi.org/project/indipydriver
 
 https://indipydriver.readthedocs.io
+
+
+indipygui
+^^^^^^^^^
+
+Tkinter based GUI client.
+
+https://github.com/bernie-skipole/indipygui
+
+https://pypi.org/project/indipygui
 
 
 indipyweb

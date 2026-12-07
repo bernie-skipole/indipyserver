@@ -2,7 +2,7 @@
 Clients
 =======
 
-To connect to the INDI service, and display the instrument properties you need a client. Clients could be written for a particular instrument, or could be general purpose, able to display any instrument. Two such are are shown below.
+To connect to the INDI service, and display the instrument properties you need a client. Clients could be written for a particular instrument, or could be general purpose, able to display any instrument. Clients by the same author are shown below.
 
 indipyterm
 ^^^^^^^^^^
@@ -42,6 +42,20 @@ A typical session would look like:
 Further information about indipyterm can be found from:
 
 https://github.com/bernie-skipole/indipyterm
+
+
+indipygui
+^^^^^^^^^
+
+Similarly indipygui is a tkinter based GUI terminal available at
+
+https://pypi.org/project/indipygui
+
+https://github.com/bernie-skipole/indipygui
+
+and looks like:
+
+.. image:: ./images/indipygui.png
 
 
 indipyweb
