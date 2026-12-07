@@ -89,6 +89,14 @@ https://pypi.org/project/indipydriver
 
 https://indipydriver.readthedocs.io
 
+## indipygui
+
+Tkinter based GUI client.
+
+https://github.com/bernie-skipole/indipygui
+
+https://pypi.org/project/indipygui
+
 ## indipyweb
 
 Web server and INDI client, connects to an INDI serving port, and serves client pages for connected browsers.
@@ -104,4 +112,15 @@ A terminal INDI client.
 https://github.com/bernie-skipole/indipyterm
 
 https://pypi.org/project/indipyterm/
+
+## indipyclient
+
+A Python package providing classes which operate client connectivity to a serving port. Used by the above clients.
+
+https://github.com/bernie-skipole/indipyclient
+
+https://pypi.org/project/indipyclient
+
+https://indipyclient.readthedocs.io
+
 
