@@ -117,13 +117,20 @@ class RemoteConnection:
                 # The connection has failed
                 if isconnected:
                     isconnected = False
+                    timestamp = datetime.now(tz=timezone.utc)
+                    timestamp = timestamp.replace(tzinfo = None)
+                    tstring = timestamp.isoformat(sep='T')
+                    if self._commsobj is not None:
+                        for dn in self.devicenames:
+                            xmldata = ET.Element('delProperty')
+                            xmldata.set("device", dn)
+                            xmldata.set("timestamp", tstring)
+                            xmldata.set("message", f"{dn} deleted due to communications loss")
+                            await self._commsobj.run_tx(xmldata)
                     self.devicenames.clear()
                     # broadcast a message to everyone else connected to the server
                     if self._commsobj is not None:
                         # send a message to everyone else connected to the server
-                        timestamp = datetime.now(tz=timezone.utc)
-                        timestamp = timestamp.replace(tzinfo = None)
-                        tstring = timestamp.isoformat(sep='T')
                         messagedata = ET.Element('message')
                         messagedata.set("timestamp", tstring)
                         messagedata.set("message", f"Remote connection to {self.indihost}:{self.indiport} lost")
@@ -131,7 +138,7 @@ class RemoteConnection:
 
 
     def shutdown(self):
-        "Shuts down the client, sets the flag self._stop to True"
+        "Shuts down the connection, sets the flag self._stop to True"
         self._stop = True
         if self._commsobj is not None:
             self._commsobj.shutdown()
